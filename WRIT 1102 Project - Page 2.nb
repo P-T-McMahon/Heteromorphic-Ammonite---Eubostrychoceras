@@ -1,0 +1,63 @@
+Notebook[{Cell[
+BoxData[{RowBox[{RowBox[{"ClearAll","[","\"Global`*\"","]"}],";"}],RowBox[
+{"\n","\n","\n"}],RowBox[{RowBox[{"a"," ","="," ","1"}],";"," ",RowBox[{"c"," ","="," ",RowBox[
+{"1","/","10"}]}],";"," ",RowBox[{"d"," ","="," ","1"}],";"," ",RowBox[{"e"," ","="," ",RowBox[
+{"1","/","5"}]}],";"," ",RowBox[{"f"," ","="," ",RowBox[{"1","/","5"}]}],";"," ",RowBox[
+{"g"," ","="," ",RowBox[{"3","/","20"}]}],";"}],"\n",RowBox[{RowBox[{"(*"," ",RowBox[
+{"Note",":"," ",RowBox[{"Using"," ","fractions"," ","yields"," ","better"," ","results"," ","than"," ","decimals"}]}],"   ","*)"}],"\n","\n",RowBox[
+{RowBox[{RowBox[{"r","[","u_","]"}]," ",":="," ",RowBox[{"{",RowBox[{RowBox[{"a"," ",RowBox[
+{"Exp","[",RowBox[{RowBox[{"-","c"}]," ","u"}],"]"}]," ",RowBox[{"Cos","[","u","]"}]}],","," ",RowBox[
+{"d"," ",RowBox[{"Exp","[",RowBox[{RowBox[{"-","c"}]," ","u"}],"]"}]," ",RowBox[{"Sin","[","u","]"}]}],","," ",RowBox[
+{"e"," ","u"}]}],"}"}]}],";"}]}],"\n",RowBox[{RowBox[{RowBox[{"{",RowBox[{"tVec",","," ","nVec",","," ","bVec"}],"}"}]," ","="," ",RowBox[
+{"Simplify","[","\n","  ",RowBox[{RowBox[{"Last","[",RowBox[{"FrenetSerretSystem","[",RowBox[
+{RowBox[{"r","[","u","]"}],","," ","u"}],"]"}],"]"}],","," ","\n","  ",RowBox[{"Assumptions"," ","\[Rule]"," ",RowBox[
+{"u"," ","\[Element]"," ","Reals"}]}]}],"\n","]"}]}],";"}],RowBox[{"\n","\n"}],RowBox[
+{RowBox[{RowBox[{"Q","[",RowBox[{"u_",","," ","v_",","," ","w_"}],"]"}]," ",":="," ",RowBox[
+{RowBox[{"r","[","u","]"}]," ","+"," ",RowBox[{"w"," ","*"," ",RowBox[{"Exp","[",RowBox[
+{RowBox[{"-","c"}]," ","u"}],"]"}]," ",RowBox[{"(",RowBox[{RowBox[{"f"," ","nVec"," ",RowBox[
+{"Cos","[","v","]"}]}]," ","+"," ",RowBox[{"g"," ","bVec"," ",RowBox[{"Sin","[","v","]"}]}]}],")"}]}]}]}],";"}],"\n",RowBox[
+{RowBox[{"jac"," ","="," ",RowBox[{"Simplify","[","\n","  ",RowBox[{RowBox[{"Abs","[",RowBox[
+{"Det","[",RowBox[{"D","[",RowBox[{RowBox[{"Q","[",RowBox[{"u",","," ","v",","," ","w"}],"]"}],","," ",RowBox[
+{"{",RowBox[{"{",RowBox[{"u",","," ","v",","," ","w"}],"}"}],"}"}]}],"]"}],"]"}],"]"}],","," ","\n","  ",RowBox[
+{"Assumptions"," ","\[Rule]"," ",RowBox[{"{",RowBox[{RowBox[{"u"," ",">"," ","0"}],","," ",RowBox[
+{"w"," ",">"," ","0"}]}],"}"}]}]}],"\n","]"}]}],";"}],RowBox[{"\n","\n","\n"}],RowBox[
+{RowBox[{"rho"," ","="," ",RowBox[{RowBox[{"1.4",RowBox[{"Exp","[",RowBox[{RowBox[
+{"-","0.1"}]," ","u"}],"]"}]}],"+","1"}]}],";"}],RowBox[{"\n","\n","\n"}],RowBox[
+{RowBox[{RowBox[{"int3D","[","expr_","]"}]," ",":="," ",RowBox[{"NIntegrate","[","\n","  ",RowBox[
+{"expr",","," ","\n","  ",RowBox[{"{",RowBox[{"u",","," ","0",","," ","18.85"}],"}"}],","," ",RowBox[
+{"{",RowBox[{"v",","," ","0",","," ",RowBox[{"2"," ","Pi"}]}],"}"}],","," ",RowBox[
+{"{",RowBox[{"w",","," ","0",","," ","1"}],"}"}],","," ","\n","  ",RowBox[{"PrecisionGoal"," ","\[Rule]"," ","4"}]}],"\n","]"}]}],";"}],RowBox[
+{"\n","\n"}],RowBox[{RowBox[{"(*"," ",RowBox[{RowBox[{RowBox[{"3."," ","Total"," ","Volume"}]," ","&"}]," ","Center"," ","of"," ","Volume"," ",RowBox[
+{"(","Centroid",")"}]," ",RowBox[{"{",RowBox[{"x_v",","," ","y_v",","," ","z_v"}],"}"}]}]," ","*)"}],"\n",RowBox[
+{RowBox[{"volume"," ","="," ",RowBox[{"int3D","[","jac","]"}]}],";"}]}],"\n",RowBox[
+{RowBox[{"cov"," ","="," ",RowBox[{"Table","[",RowBox[{RowBox[{RowBox[{"int3D","[",RowBox[
+{RowBox[{"Part","[",RowBox[{RowBox[{"Q","[",RowBox[{"u",","," ","v",","," ","w"}],"]"}],","," ","i"}],"]"}]," ","*"," ","jac"}],"]"}]," ","/"," ","volume"}],","," ",RowBox[
+{"{",RowBox[{"i",","," ","1",","," ","3"}],"}"}]}],"]"}]}],";"}],RowBox[{"\n","\n"}],RowBox[
+{RowBox[{"(*"," ",RowBox[{RowBox[{RowBox[{"4."," ","Total"," ","Mass"}]," ","&"}]," ","Center"," ","of"," ","Mass"," ",RowBox[
+{"{",RowBox[{"x_cm",","," ","y_cm",","," ","z_cm"}],"}"}]}]," ","*)"}],"\n",RowBox[
+{RowBox[{"mass"," ","="," ",RowBox[{"int3D","[",RowBox[{"rho"," ","*"," ","jac"}],"]"}]}],";"}]}],"\n",RowBox[
+{RowBox[{"com"," ","="," ",RowBox[{"Table","[",RowBox[{RowBox[{RowBox[{"int3D","[",RowBox[
+{RowBox[{"Part","[",RowBox[{RowBox[{"Q","[",RowBox[{"u",","," ","v",","," ","w"}],"]"}],","," ","i"}],"]"}]," ","*"," ","rho"," ","*"," ","jac"}],"]"}]," ","/"," ","mass"}],","," ",RowBox[
+{"{",RowBox[{"i",","," ","1",","," ","3"}],"}"}]}],"]"}]}],";"}],RowBox[{"\n","\n","\n","\n"}],RowBox[
+{RowBox[{"(*"," ",RowBox[{"5."," ","Inertia"," ","Tensor"," ","about"," ","the"," ","Center"," ","of"," ","Mass"}]," ","*)"}],"\n",RowBox[
+{RowBox[{"relPos"," ","="," ",RowBox[{RowBox[{"Q","[",RowBox[{"u",","," ","v",","," ","w"}],"]"}]," ","-"," ","com"}]}],";"}]}],"\n",RowBox[
+{RowBox[{"inertiaCOM"," ","="," ",RowBox[{"Table","[","\n","  ",RowBox[{RowBox[{"int3D","[",RowBox[
+{RowBox[{"(",RowBox[{RowBox[{"If","[",RowBox[{RowBox[{"i"," ","=="," ","j"}],","," ",RowBox[
+{"relPos"," ","."," ","relPos"}],","," ","0"}],"]"}]," ","-"," ",RowBox[{RowBox[{"Part","[",RowBox[
+{"relPos",","," ","i"}],"]"}]," ","*"," ",RowBox[{"Part","[",RowBox[{"relPos",","," ","j"}],"]"}]}]}],")"}]," ","*"," ","rho"," ","*"," ","jac"}],"]"}],",","\n","  ",RowBox[
+{"{",RowBox[{"i",","," ","1",","," ","3"}],"}"}],","," ",RowBox[{"{",RowBox[{"j",","," ","1",","," ","3"}],"}"}]}],"\n","]"}]}],";"}],RowBox[
+{"\n","\n"}],RowBox[{RowBox[{"(*"," ",RowBox[{"6."," ","Display"," ","Results"}]," ","*)"}],"\n",RowBox[
+{RowBox[{"Print","[",RowBox[{"\"Total Volume = \"",","," ","volume"}],"]"}],";"}]}],"\n",RowBox[
+{RowBox[{"Print","[",RowBox[{"\"Center of Volume (x, y, z) = \"",","," ","cov"}],"]"}],";"}],"\n",RowBox[
+{RowBox[{"Print","[",RowBox[{"\"Total Mass = \"",","," ","mass"}],"]"}],";"}],"\n",RowBox[
+{RowBox[{"Print","[",RowBox[{"\"Center of Mass (x, y, z) = \"",","," ","com"}],"]"}],";"}],"\n",RowBox[
+{RowBox[{RowBox[{"Print","[",RowBox[{"\"Inertia Tensor (Center of Mass): \"",","," ",RowBox[
+{"MatrixForm","[","inertiaCOM","]"}]}],"]"}],";"}],"\n","\n","\n","\n"}]}],"Input",
+CellLabel -> "In[20]:= ",ExpressionUUID -> "cf3d788e-9b67-4322-a4ba-3d9924ec490b"],Cell[
+BoxData[
+""],"Input",ExpressionUUID -> "a7898ef0-8bd1-47fd-a691-a113f3064f5f"],Cell[
+BoxData[
+""],"Input",ExpressionUUID -> "25061ddf-e682-498a-9997-c604e3b02fc4"],Cell[
+BoxData[
+""],"Input",ExpressionUUID -> "76ff5d56-804e-4136-ba79-1035a57f22b4"]},StyleDefinitions -> "Default.nb",
+FrontEndVersion -> "15. for Wolfram Cloud 1.77.1 (August 27, 2026)"]

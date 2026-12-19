@@ -1,0 +1,45 @@
+Notebook[{Cell[
+BoxData[{RowBox[{RowBox[{"ClearAll","[","\"Global`*\"","]"}],";"}],RowBox[
+{"\n","\n","\n"}],RowBox[{RowBox[{"a"," ","="," ","1"}],";"," ",RowBox[{"c"," ","="," ","0.1"}],";"," ",RowBox[
+{"d"," ","="," ","1"}],";"," ",RowBox[{"e"," ","="," ","0.2"}],";"," ",RowBox[{"f"," ","="," ","0.2"}],";"," ",RowBox[
+{"g"," ","="," ","0.15"}],";"}],RowBox[{"\n","\n","\n"}],RowBox[{RowBox[{RowBox[{"r","[","u_","]"}]," ",":="," ",RowBox[
+{"{",RowBox[{RowBox[{"a"," ",RowBox[{"Exp","[",RowBox[{RowBox[{"-","c"}]," ","u"}],"]"}]," ",RowBox[
+{"Cos","[","u","]"}]}],","," ",RowBox[{"d"," ",RowBox[{"Exp","[",RowBox[{RowBox[{"-","c"}]," ","u"}],"]"}]," ",RowBox[
+{"Sin","[","u","]"}]}],","," ",RowBox[{"e"," ","u"}]}],"}"}]}],";"}],"\n",RowBox[
+{RowBox[{RowBox[{"{",RowBox[{"tVec",","," ","nVec",","," ","bVec"}],"}"}]," ","="," ",RowBox[
+{"Simplify","[",RowBox[{RowBox[{"Last","[",RowBox[{"FrenetSerretSystem","[",RowBox[
+{RowBox[{"r","[","u","]"}],","," ","u"}],"]"}],"]"}],","," ",RowBox[{"Assumptions"," ","\[Rule]"," ",RowBox[
+{"u"," ","\[Element]"," ","Reals"}]}]}],"]"}]}],";"}],RowBox[{"\n","\n","\n"}],RowBox[
+{RowBox[{RowBox[{"surf","[",RowBox[{"u_",","," ","v_"}],"]"}]," ",":="," ",RowBox[
+{RowBox[{"r","[","u","]"}]," ","+"," ",RowBox[{"f"," ",RowBox[{"Exp","[",RowBox[{RowBox[
+{"-","c"}]," ","u"}],"]"}]," ","nVec"," ",RowBox[{"Cos","[","v","]"}]}]," ","+"," ",RowBox[
+{"g","  ",RowBox[{"Exp","[",RowBox[{RowBox[{"-","c"}]," ","u"}],"]"}]," ","bVec"," ",RowBox[
+{"Sin","[","v","]"}]}]}]}],";"}],RowBox[{"\n","\n","\n"}],RowBox[{"ParametricPlot3D","[","\n"," ",RowBox[
+{RowBox[{"Evaluate","[",RowBox[{"surf","[",RowBox[{"u",","," ","v"}],"]"}],"]"}],",","\n"," ",RowBox[
+{"{",RowBox[{"u",","," ","0",","," ",RowBox[{"6","Pi"}]}],"}"}],","," ",RowBox[{"{",RowBox[
+{"v",","," ","0",","," ",RowBox[{"2"," ","Pi"}]}],"}"}],",","\n"," ",RowBox[{"PlotRange"," ","\[Rule]"," ","All"}],",","\n"," ",RowBox[
+{"BoxRatios"," ","\[Rule]"," ",RowBox[{"{",RowBox[{"1",","," ","1",","," ","1.5"}],"}"}]}],",","\n"," ",RowBox[
+{"Mesh"," ","\[Rule]"," ",RowBox[{"{",RowBox[{"24",","," ","12"}],"}"}]}]}],"\n","\n","]"}],"\n",RowBox[
+{" ",RowBox[{RowBox[{"jac"," ","="," ",RowBox[{"Simplify","[","\n","  ",RowBox[{RowBox[
+{"Abs","[",RowBox[{"Det","[",RowBox[{"D","[",RowBox[{RowBox[{"Q","[",RowBox[{"u",","," ","v",","," ","w"}],"]"}],","," ",RowBox[
+{"{",RowBox[{"{",RowBox[{"u",","," ","v",","," ","w"}],"}"}],"}"}]}],"]"}],"]"}],"]"}],","," ","\n","  ",RowBox[
+{"Assumptions"," ","\[Rule]"," ",RowBox[{"{",RowBox[{RowBox[{"u"," ",">"," ","0"}],","," ",RowBox[
+{"w"," ",">"," ","0"}]}],"}"}]}]}],"\n","]"}]}],";"}]}],"\n",RowBox[{"\[NonBreakingSpace]","\n","\[NonBreakingSpace]","\n","\n"}]}],
+"Input",ExpressionUUID -> "3af85435-ba16-43bb-a5e2-8c97909855ed"],Cell[
+BoxData[""],
+"Input",ExpressionUUID -> "e7a8d6db-e211-4783-bdde-c4e6ece25b25"],Cell[
+BoxData[""],
+"Input",ExpressionUUID -> "9571b235-1ee2-42a1-8771-bd645fbfbe68"],Cell[
+BoxData[""],
+"Input",ExpressionUUID -> "afdda499-6c44-4f34-bb0c-3e10903cb5c9"],Cell[
+BoxData[""],
+"Input",ExpressionUUID -> "4d55e200-de66-41b2-a889-183d63aa338e"],Cell[
+BoxData[""],
+"Input",ExpressionUUID -> "9bba1201-6dcd-4b00-be08-044b5fe622c7"],Cell[
+BoxData[""],
+"Input",ExpressionUUID -> "6a781f84-527f-4d59-b887-04a143c5b06f"],Cell[
+BoxData[""],
+"Input",ExpressionUUID -> "d571bc38-b2f0-4b65-a089-0322d1812064"],Cell[
+BoxData[""],
+"Input",ExpressionUUID -> "1155b7f2-869b-469c-844d-168377d59cfe"]},StyleDefinitions -> "Default.nb",
+FrontEndVersion -> "15. for Wolfram Cloud 1.77.1 (August 27, 2026)"]
